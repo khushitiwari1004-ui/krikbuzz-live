@@ -5,7 +5,7 @@
   "description": "Real-time cricket match centre with AI features",
   "main": "server.js",
   "scripts": {"start": "node server.js", "dev": "node --watch server.js"},
-  "engines": {"node": ">=20"},
+  "engines": {"node": "22.x"},
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
     "bcryptjs": "^2.4.3",
