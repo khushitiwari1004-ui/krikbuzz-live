@@ -33,7 +33,7 @@ const q = {
   balls: db.prepare("SELECT * FROM balls WHERE match_id=? ORDER BY id DESC LIMIT ?"),
   latestBall: db.prepare("SELECT * FROM balls WHERE match_id=? ORDER BY id DESC LIMIT 1"),
   addChat: db.prepare("INSERT INTO chat(user_id,user_name,match_id,message) VALUES(?,?,?,?)"),
-  chat: db.prepare("SELECT id,user_name,message,created_at FROM chat WHERE match_id=? ORDER BY id DESC LIMIT 60"),
+  chat: db.prepare("SELECT id,user_name,message,created_at FROM chat WHERE match_id=? ORDER BY id DESC LIMIT ?"),
   prediction: db.prepare("INSERT INTO predictions(user_id,match_id,predicted_runs,predicted_winner) VALUES(?,?,?,?) ON CONFLICT(user_id,match_id) DO UPDATE SET predicted_runs=excluded.predicted_runs,predicted_winner=excluded.predicted_winner"),
   leaderboard: db.prepare("SELECT u.name, SUM(p.points) points, COUNT(*) predictions FROM predictions p JOIN users u ON u.id=p.user_id GROUP BY u.id ORDER BY points DESC, predictions DESC LIMIT 20"),
   predictions: db.prepare("SELECT * FROM predictions WHERE match_id=?")
